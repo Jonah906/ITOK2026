@@ -777,7 +777,7 @@ function InviteCard({ guest, onClose }) {
                 }}>{guest.name}</p>
                 {guest.guests > 1 && (
                   <p style={{ fontSize: 12, fontStyle: 'italic', color: '#9a7a5a' }}>
-                    &amp; {guest.guests - 1} guest{guest.guests - 1 > 1 ? 's' : ''}
+                    Number of guests: {guest.guests}
                   </p>
                 )}
               </div>
