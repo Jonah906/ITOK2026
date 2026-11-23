@@ -774,12 +774,7 @@ function InviteCard({ guest, onClose }) {
                   fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 600,
                   fontSize: guest.name.length > 20 ? 22 : 28,
                   color: WINE_HEX, lineHeight: 1.2, wordBreak: 'break-word', letterSpacing: '0.02em',
-                }}>{guest.name}</p>
-                {guest.guests > 1 && (
-                  <p style={{ fontSize: 12, fontStyle: 'italic', color: '#9a7a5a' }}>
-                    Number of guests: {guest.guests}
-                  </p>
-                )}
+                }}>{guest.name}{guest.guests > 1 ? ` (${guest.guests} Guests)` : ''}</p>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
