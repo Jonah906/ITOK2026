@@ -5,7 +5,7 @@ import api from '../lib/api'
 /* ── Constants ──────────────────────────────────────────────────── */
 const WEDDING_DATE   = '2026-12-12T00:00:00'
 const DEFAULT_BRIDE  = 'Mayowa'
-const DEFAULT_GROOM  = 'Kolawole'
+const DEFAULT_GROOM  = 'Samuel'
 const DEFAULT_STREAM = 'https://youtube.com/@bsamsworld?si=E6CDjCe4Y4UUWelh'
 
 /* ── Falling Petals ─────────────────────────────────────────────── */
@@ -128,15 +128,15 @@ const DEMO_GALLERY_VIDEOS = [
 
 /* ── Gallery ────────────────────────────────────────────────────── */
 const COUPLE_GALLERY_MAIN = [
-  '/IMG_20260621_151408.jpg',   // 5.0MB — largest, sharpest
-  '/IMG_20260621_151006.jpg',   // 4.8MB
-  '/IMG_20260214_152425.jpg',   // 4.7MB
-  '/IMG_20260214_152405.jpg',   // 4.6MB
-  '/IMG_20260214_152407.jpg',   // 4.6MB
-  '/IMG_20260214_152356.jpg',   // 4.3MB
-  '/IMG_20260214_152359.jpg',   // 4.3MB
-  '/IMG_20260314_192810.jpg',   // 4.0MB
-  '/IMG_20260621_152102.jpg',   // 4.3MB
+  '/IMG_4484.JPG.jpeg',
+  '/IMG_4485.JPG.jpeg',
+  '/IMG_4487.JPG.jpeg',
+  '/IMG_20260214_152425.jpg',
+  '/IMG_20260214_152405.jpg',
+  '/IMG_20260214_152407.jpg',
+  '/IMG_20260214_152356.jpg',
+  '/IMG_20260214_152359.jpg',
+  '/IMG_20260314_192810.jpg',
 ]
 
 const COUPLE_GALLERY_MORE = [
@@ -747,7 +747,7 @@ function MusicPlayer() {
 
   return (
     <>
-      <audio ref={audioRef} src="/Ayanmo%20ife%20-%20Sola%20Allyson.mp3" loop
+      <audio ref={audioRef} src="/Tosin_Martins_-_Olo_Mi_CeeNaija.com_.mp3" loop
         onCanPlayThrough={() => setReady(true)} preload="auto" />
       <button
         onClick={toggle}
@@ -917,42 +917,110 @@ export default function HomePage() {
       <FloatingDonate />
 
       {/* ════ OUR STORY ═══════════════════════════════════════ */}
-      <section id="story" className="py-28 px-6" style={{ background: 'var(--cream)' }}>
-        <div className="max-w-2xl mx-auto text-center animate-fadeInUp">
-          <SectionLabel text="Our Story" />
-          <h2 className="font-serif text-6xl font-light" style={{ color: 'var(--text-heading)' }}>
-            How It All Began
-          </h2>
-          <Divider />
-          <p className="font-serif text-xl italic leading-9" style={{ color: 'var(--wine)' }}>
-            {wedding?.our_story ||
-              'Two souls, one beautiful journey. From the moment we met, we knew our lives would never be the same. Every laugh, every adventure, every quiet moment has led us to this — a lifetime of love, beginning today.'}
-          </p>
-          {/* Story video — real upload or demo embed */}
-          <div className="mt-10 rounded-2xl overflow-hidden shadow-lg">
-            {storyVideo ? (
-              <video src={storyVideo} controls className="w-full"
-                style={{ maxHeight: '420px', background: '#000' }} />
-            ) : (
-              <div>
-                <p className="text-xs uppercase tracking-widest text-center py-3 font-semibold"
-                  style={{ background: 'var(--cream-mid)', color: 'var(--gold)' }}>✦ &nbsp; Our Love Journey &nbsp; ✦</p>
-                <iframe
-                  src={DEMO_STORY_VIDEO}
-                  title="Our Love Journey"
-                  className="w-full"
-                  style={{ height: '380px', border: 'none', display: 'block' }}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            )}
+      <section id="story" className="relative py-20 sm:py-32 px-4 sm:px-6 overflow-hidden story-section">
+
+        {/* Deep layered background */}
+        <div className="absolute inset-0" style={{
+          background: 'linear-gradient(160deg, #1a0810 0%, #3a1828 40%, #5c2a3a 70%, #2a1020 100%)'
+        }} />
+
+        {/* Radial gold glows */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] pointer-events-none"
+          style={{ background: 'radial-gradient(ellipse, rgba(201,168,76,0.18) 0%, transparent 70%)' }} />
+        <div className="absolute bottom-0 left-1/4 w-[500px] h-[300px] pointer-events-none"
+          style={{ background: 'radial-gradient(ellipse, rgba(139,69,96,0.25) 0%, transparent 70%)' }} />
+
+        {/* Floating emojis */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          {[{e:'💍',top:'8%',left:'5%',d:'0s'},{e:'🌸',top:'15%',left:'82%',d:'1.2s'},{e:'🕊️',top:'55%',left:'3%',d:'2.1s'},{e:'💐',top:'72%',left:'84%',d:'0.7s'},{e:'✨',top:'88%',left:'10%',d:'1.8s'},{e:'✨',top:'30%',left:'86%',d:'3s'},{e:'🌸',top:'80%',left:'48%',d:'2.5s'}].map(({e,top,left,d},i) => (
+            <span key={i} className="absolute text-xl animate-floatSlow opacity-25"
+              style={{ top, left, animationDelay: d }}>{e}</span>
+          ))}
+        </div>
+
+        {/* Decorative top border */}
+        <div className="absolute top-0 left-0 right-0 h-px"
+          style={{ background: 'linear-gradient(to right, transparent, rgba(201,168,76,0.5), transparent)' }} />
+        <div className="absolute bottom-0 left-0 right-0 h-px"
+          style={{ background: 'linear-gradient(to right, transparent, rgba(201,168,76,0.5), transparent)' }} />
+
+        <div className="relative z-10 max-w-3xl mx-auto">
+
+          {/* Header */}
+          <div className="text-center mb-14 animate-fadeInUp">
+            <div className="ornament text-xs uppercase tracking-[0.38em] mb-5"
+              style={{ color: 'rgba(232,201,138,0.8)' }}>
+              <span>Our Story</span>
+            </div>
+            <h2 className="font-serif font-light mb-1" style={{ fontSize: 'clamp(2.4rem,6vw,4rem)', color: 'white', letterSpacing: '0.04em' }}>
+              HOW IT ALL BEGAN
+            </h2>
+            <span style={{ fontSize: 'clamp(1.6rem,4vw,2.4rem)', lineHeight: 1 }}>❤️</span>
+            <div className="w-24 h-px mx-auto mt-5"
+              style={{ background: 'linear-gradient(to right, transparent, var(--gold), transparent)' }} />
           </div>
-          <div className="flex justify-center gap-6 mt-12">
+
+          {/* Big opening quote */}
+          <div className="relative">
+            <span className="hidden sm:block absolute -top-8 -left-4 font-serif text-[9rem] leading-none select-none pointer-events-none"
+              style={{ color: 'rgba(201,168,76,0.12)', fontStyle: 'italic' }}>&ldquo;</span>
+
+            {/* Story paragraphs as cards */}
+            <div className="space-y-5">
+              {[
+                { icon: '✝️', text: 'From His Assignment, to His Assigning us, then to the Signing, and now, finally, IleTiOluwaKo (ITOK) — what a beautiful journey orchestrated by God!' },
+                { icon: '🌱', text: 'What began as an assignment in His vineyard has blossomed into a divine connection, a friendship, a love story and now, a lifelong commitment.' },
+                { icon: '🤝', text: "Two souls, brought together by grace, united by love and guided by purpose. Along the way, we have shared laughter, created beautiful memories, embraced life's adventures and discovered that the greatest journeys are even more beautiful when travelled together." },
+                { icon: '💫', text: 'Every moment, every conversation and every little detail has led us to this beautiful chapter.' },
+                { icon: '💍', text: 'And now, our two stories become one, our promises become a covenant, and our forever begins.' },
+                { icon: '🙏', text: "This is more than a wedding; it is the unfolding of God's beautiful story in our lives." },
+              ].map(({ icon, text }, i) => (
+                <div key={i} className="story-card flex gap-4 items-start p-4 sm:p-6 rounded-2xl animate-fadeInUp"
+                  style={{
+                    background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(201,168,76,0.15)',
+                    backdropFilter: 'blur(8px)',
+                    animationDelay: `${0.1 + i * 0.12}s`,
+                  }}>
+                  <span className="text-2xl flex-shrink-0 mt-0.5">{icon}</span>
+                  <p className="font-serif text-sm sm:text-base italic leading-7 sm:leading-8" style={{ color: 'rgba(255,255,255,0.88)' }}>{text}</p>
+                </div>
+              ))}
+            </div>
+
+            <span className="hidden sm:block absolute -bottom-10 -right-4 font-serif text-[9rem] leading-none select-none pointer-events-none"
+              style={{ color: 'rgba(201,168,76,0.12)', fontStyle: 'italic' }}>&rdquo;</span>
+          </div>
+
+          {/* Closing statement — highlighted */}
+          <div className="mt-12 rounded-3xl text-center px-6 py-8 sm:p-10 animate-fadeInUp"
+            style={{
+              background: 'linear-gradient(135deg, rgba(201,168,76,0.15), rgba(139,69,96,0.2))',
+              border: '1px solid rgba(201,168,76,0.35)',
+              animationDelay: '0.85s',
+            }}>
+            <p className="font-serif text-base sm:text-xl italic leading-8 sm:leading-9 mb-0" style={{ color: 'var(--gold-soft)' }}>
+              Welcome to <strong style={{ fontStyle: 'normal', color: 'var(--gold)' }}>IleTiOluwaKo (ITOK)</strong> — where two hearts become one, and forever finds its beginning.
+            </p>
+            <span className="text-3xl mt-4 inline-block animate-float">❤️</span>
+          </div>
+
+          {/* Emoji row */}
+          <div className="flex justify-center gap-7 mt-12">
             {['💍','🌸','🕊️','💐','✨'].map((e, i) => (
-              <span key={i} className="text-2xl animate-floatSlow" style={{ animationDelay: `${i * 0.4}s` }}>{e}</span>
+              <span key={i} className="text-3xl animate-floatSlow drop-shadow-lg"
+                style={{ animationDelay: `${i * 0.4}s`, filter: 'drop-shadow(0 0 8px rgba(201,168,76,0.5))' }}>{e}</span>
             ))}
           </div>
+
+          {/* Story video */}
+          {storyVideo && (
+            <div className="mt-12 rounded-2xl overflow-hidden shadow-2xl"
+              style={{ border: '1px solid rgba(201,168,76,0.25)' }}>
+              <video src={storyVideo} controls className="w-full"
+                style={{ maxHeight: '420px', background: '#000' }} />
+            </div>
+          )}
         </div>
       </section>
 
@@ -1013,7 +1081,7 @@ export default function HomePage() {
                 icon: '📅',
                 title: 'Date',
                 content: dateStr,
-                sub: 'Friday, 18th December 2026',
+                sub: 'Saturday, 12th December 2026',
               },
               {
                 icon: '🎥',
@@ -1113,7 +1181,7 @@ export default function HomePage() {
           {bride} &amp; {groom}
         </p>
         <p className="text-xs uppercase tracking-[0.4em] mb-8" style={{ color: 'rgba(232,201,138,0.3)' }}>
-          18 · 12 · 2026 &nbsp;·&nbsp; Forever &amp; Always ♡
+          12 · 12 · 2026 &nbsp;·&nbsp; Forever &amp; Always ♡
         </p>
 
         {/* RSVP Contacts */}

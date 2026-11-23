@@ -120,6 +120,16 @@ body {
   box-shadow: 0 4px 24px rgba(0,0,0,0.12);
 }
 
+/* ── Story section cards ────────────────────────────── */
+.story-card {
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+.story-card:hover {
+  transform: translateX(6px);
+  border-color: rgba(201,168,76,0.4) !important;
+  background: rgba(255,255,255,0.09) !important;
+}
+
 /* ── Scrollbar ──────────────────────────────────────── */
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: var(--cream); }
