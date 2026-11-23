@@ -36,7 +36,7 @@ function Field({ label, children }) {
 // ── Dashboard ─────────────────────────────────────────────────────────────────
 
 function DashboardTab({ stats }) {
-  const weddingDate = new Date('2026-12-18T00:00:00')
+  const weddingDate = new Date('2026-12-12T00:00:00')
   const today = new Date()
   const daysLeft = Math.max(0, Math.ceil((weddingDate - today) / 86400000))
 
@@ -60,8 +60,8 @@ function DashboardTab({ stats }) {
         <div className="relative z-10">
           <p className="text-xs uppercase tracking-[0.35em] mb-2" style={{ color: 'rgba(232,201,138,0.6)' }}>Wedding HQ</p>
           <h1 className="font-light text-white mb-1"
-            style={{ fontFamily: "'AdineKirnberg-Script', 'Great Vibes', cursive", fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 400 }}>Mayowa &amp; Kolawole</h1>
-          <p className="text-sm mb-6" style={{ color: 'rgba(255,255,255,0.55)' }}>Friday, 18th December 2026</p>
+            style={{ fontFamily: "'AdineKirnberg-Script', 'Great Vibes', cursive", fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 400 }}>Mayowa &amp; Samuel</h1>
+          <p className="text-sm mb-6" style={{ color: 'rgba(255,255,255,0.55)' }}>Saturday, 12th December 2026</p>
           <div className="flex items-end gap-3">
             <span className="font-serif text-7xl font-light text-white leading-none">{daysLeft}</span>
             <span className="text-sm pb-2" style={{ color: 'rgba(232,201,138,0.75)' }}>days to go</span>
@@ -647,8 +647,8 @@ function CreateInviteModal({ onCreated, onClose }) {
 
 // ── Invite Card ───────────────────────────────────────────────────────────────
 
-const COUPLE    = 'Mayowa & Kolawole'
-const DATE_LONG = 'Friday, 18th December 2026'
+const COUPLE    = 'Mayowa & Samuel'
+const DATE_LONG = 'Saturday, 12th December 2026'
 const WINE_HEX  = '#640a0a'
 const CARD_W    = 540
 const ART_H     = 700
@@ -767,12 +767,13 @@ function InviteCard({ guest, onClose }) {
               background: '#faf8f5', borderTop: `1px solid ${WINE_HEX}33`,
             }}>
               <div style={{ flex: 1, paddingRight: 16, minWidth: 0 }}>
-                <p style={{ fontSize: 9, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#9a7a5a', marginBottom: 2 }}>
+                <p style={{ fontSize: 9, letterSpacing: '0.28em', textTransform: 'uppercase', color: '#9a7a5a', marginBottom: 6, fontFamily: "'Cormorant Garamond', Georgia, serif", fontStyle: 'italic' }}>
                   This invitation is presented to
                 </p>
                 <p style={{
-                  fontFamily: "'Great Vibes', cursive", fontSize: guest.name.length > 20 ? 30 : 38,
-                  color: WINE_HEX, lineHeight: 1.15, wordBreak: 'break-word',
+                  fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 600,
+                  fontSize: guest.name.length > 20 ? 22 : 28,
+                  color: WINE_HEX, lineHeight: 1.2, wordBreak: 'break-word', letterSpacing: '0.02em',
                 }}>{guest.name}</p>
                 {guest.guests > 1 && (
                   <p style={{ fontSize: 12, fontStyle: 'italic', color: '#9a7a5a' }}>
