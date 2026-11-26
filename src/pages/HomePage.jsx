@@ -625,10 +625,7 @@ function TestimonialsSection() {
             <div className="text-center py-8 animate-fadeInUp">
               <div className="text-4xl mb-3">💌</div>
               <p className="font-serif text-xl" style={{ color: 'var(--wine)' }}>Thank you for your wishes!</p>
-              <p className="text-xs mt-2 mb-4" style={{ color: 'var(--text-muted)' }}>
-                Your wish has been received and will appear here once approved by the couple ✨
-              </p>
-              <button onClick={() => setStatus(null)} className="text-xs uppercase tracking-widest"
+              <button onClick={() => setStatus(null)} className="text-xs uppercase tracking-widest mt-4 block"
                 style={{ color: 'var(--text-muted)' }}>Send another</button>
             </div>
           ) : (
