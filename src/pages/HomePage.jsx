@@ -6,7 +6,7 @@ import api from '../lib/api'
 const WEDDING_DATE   = '2026-12-12T00:00:00'
 const DEFAULT_BRIDE  = 'Mayowa'
 const DEFAULT_GROOM  = 'Samuel'
-const DEFAULT_STREAM = 'https://youtube.com/@bsamsworld?si=E6CDjCe4Y4UUWelh'
+const DEFAULT_STREAM = 'https://youtube.com/live/W6z26d3PdKg'
 
 /* ── Falling Petals ─────────────────────────────────────────────── */
 const PETAL_COLORS = ['#e8c98a','#f5e6c8','#c4899a','#e8d8c4','#f0e8d8']
